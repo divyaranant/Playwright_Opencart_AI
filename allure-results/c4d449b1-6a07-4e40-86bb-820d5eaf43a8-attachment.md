@@ -1,0 +1,281 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: web\customer-account-flows.spec.ts >> 4. Logout flow @master @regression @web
+- Location: tests\web\customer-account-flows.spec.ts:56:1
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+```
+Error: locator.click: Test timeout of 30000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Login' })
+    - locator resolved to <input wfd-id="id5" type="submit" value="Login" class="btn btn-primary"/>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f7e1]:
+  - navigation [ref=f7e2]:
+    - generic [ref=f7e3]:
+      - button "$ Currency " [ref=f7e7] [cursor=pointer]:
+        - strong [ref=f7e8]: $
+        - text: Currency
+        - generic [ref=f7e9]: 
+      - list [ref=f7e11]:
+        - listitem [ref=f7e12]:
+          - link "" [ref=f7e13] [cursor=pointer]:
+            - /url: index.php?route=information/contact
+          - text: "123456789"
+        - listitem [ref=f7e15]:
+          - link " My Account" [ref=f7e16] [cursor=pointer]:
+            - /url: index.php?route=account/account
+            - generic [ref=f7e17]: 
+            - text: My Account
+        - listitem [ref=f7e19]:
+          - link " Wish List (0)" [ref=f7e20] [cursor=pointer]:
+            - /url: index.php?route=account/wishlist
+            - generic [ref=f7e21]: 
+            - text: Wish List (0)
+        - listitem [ref=f7e22]:
+          - link " Shopping Cart" [ref=f7e23] [cursor=pointer]:
+            - /url: index.php?route=checkout/cart
+            - generic [ref=f7e24]: 
+            - text: Shopping Cart
+        - listitem [ref=f7e25]:
+          - link " Checkout" [ref=f7e26] [cursor=pointer]:
+            - /url: index.php?route=checkout/checkout
+            - generic [ref=f7e27]: 
+            - text: Checkout
+  - banner [ref=f7e28]:
+    - generic [ref=f7e30]:
+      - link [ref=f7e33] [cursor=pointer]:
+        - /url: index.php?route=common/home
+        - img "Your Store" [ref=f7e34]
+      - generic [ref=f7e36]:
+        - textbox "Search" [ref=f7e37]
+        - button "" [ref=f7e39] [cursor=pointer]
+      - button " 0 item(s) - $0.00" [ref=f7e43] [cursor=pointer]:
+        - generic [ref=f7e44]: 
+        - text: 0 item(s) - $0.00
+  - navigation [ref=f7e46]:
+    - generic: 
+    - list [ref=f7e48]:
+      - listitem [ref=f7e49]:
+        - link "Desktops" [ref=f7e50] [cursor=pointer]:
+          - /url: index.php?route=product/category&path=20
+      - listitem [ref=f7e51]:
+        - link "Laptops & Notebooks" [ref=f7e52] [cursor=pointer]:
+          - /url: index.php?route=product/category&path=18
+      - listitem [ref=f7e53]:
+        - link "Components" [ref=f7e54] [cursor=pointer]:
+          - /url: index.php?route=product/category&path=25
+      - listitem [ref=f7e55]:
+        - link "Tablets" [ref=f7e56] [cursor=pointer]:
+          - /url: index.php?route=product/category&path=57
+      - listitem [ref=f7e57]:
+        - link "Software" [ref=f7e58] [cursor=pointer]:
+          - /url: index.php?route=product/category&path=17
+      - listitem [ref=f7e59]:
+        - link "Phones & PDAs" [ref=f7e60] [cursor=pointer]:
+          - /url: index.php?route=product/category&path=24
+      - listitem [ref=f7e61]:
+        - link "Cameras" [ref=f7e62] [cursor=pointer]:
+          - /url: index.php?route=product/category&path=33
+      - listitem [ref=f7e63]:
+        - link "MP3 Players" [ref=f7e64] [cursor=pointer]:
+          - /url: index.php?route=product/category&path=34
+  - generic [ref=f7e65]:
+    - list [ref=f7e66]:
+      - listitem [ref=f7e67]:
+        - link "" [ref=f7e68] [cursor=pointer]:
+          - /url: index.php?route=common/home
+      - listitem [ref=f7e70]:
+        - link "Account" [ref=f7e71] [cursor=pointer]:
+          - /url: index.php?route=account/account
+      - listitem [ref=f7e72]:
+        - link "Login" [ref=f7e73] [cursor=pointer]:
+          - /url: index.php?route=account/login
+    - generic [ref=f7e74]:
+      - generic [ref=f7e76]:
+        - generic [ref=f7e78]:
+          - heading "New Customer" [level=2] [ref=f7e79]
+          - paragraph [ref=f7e80]:
+            - strong [ref=f7e81]: Register Account
+          - paragraph [ref=f7e82]: By creating an account you will be able to shop faster, be up to date on an order's status, and keep track of the orders you have previously made.
+          - link "Continue" [ref=f7e83] [cursor=pointer]:
+            - /url: index.php?route=account/register
+        - generic [ref=f7e85]:
+          - heading "Returning Customer" [level=2] [ref=f7e86]
+          - paragraph [ref=f7e87]:
+            - strong [ref=f7e88]: I am a returning customer
+          - generic [ref=f7e89]:
+            - generic [ref=f7e90]:
+              - generic [ref=f7e91]: E-Mail Address
+              - textbox "E-Mail Address" [ref=f7e92]: playwright1798111254182179@example.com
+            - generic [ref=f7e93]:
+              - generic [ref=f7e94]: Password
+              - textbox "Password" [active] [ref=f7e95]: 6PyWWxGtUfKw
+              - link "Forgotten Password" [ref=f7e96] [cursor=pointer]:
+                - /url: index.php?route=account/forgotten
+            - button "Login" [ref=f7e97] [cursor=pointer]
+      - complementary [ref=f7e98]:
+        - generic [ref=f7e99]:
+          - link "Login" [ref=f7e100] [cursor=pointer]:
+            - /url: index.php?route=account/login
+          - link "Register" [ref=f7e101] [cursor=pointer]:
+            - /url: index.php?route=account/register
+          - link "Forgotten Password" [ref=f7e102] [cursor=pointer]:
+            - /url: index.php?route=account/forgotten
+          - link "My Account" [ref=f7e103] [cursor=pointer]:
+            - /url: index.php?route=account/account
+          - link "Address Book" [ref=f7e104] [cursor=pointer]:
+            - /url: index.php?route=account/address
+          - link "Wish List" [ref=f7e105] [cursor=pointer]:
+            - /url: index.php?route=account/wishlist
+          - link "Order History" [ref=f7e106] [cursor=pointer]:
+            - /url: index.php?route=account/order
+          - link "Downloads" [ref=f7e107] [cursor=pointer]:
+            - /url: index.php?route=account/download
+          - link "Recurring payments" [ref=f7e108] [cursor=pointer]:
+            - /url: index.php?route=account/recurring
+          - link "Reward Points" [ref=f7e109] [cursor=pointer]:
+            - /url: index.php?route=account/reward
+          - link "Returns" [ref=f7e110] [cursor=pointer]:
+            - /url: index.php?route=account/return
+          - link "Transactions" [ref=f7e111] [cursor=pointer]:
+            - /url: index.php?route=account/transaction
+          - link "Newsletter" [ref=f7e112] [cursor=pointer]:
+            - /url: index.php?route=account/newsletter
+  - contentinfo [ref=f7e113]:
+    - generic [ref=f7e114]:
+      - generic [ref=f7e115]:
+        - generic [ref=f7e116]:
+          - heading "Information" [level=5] [ref=f7e117]
+          - list [ref=f7e118]:
+            - listitem [ref=f7e119]:
+              - link "About Us" [ref=f7e120] [cursor=pointer]:
+                - /url: index.php?route=information/information&information_id=4
+            - listitem [ref=f7e121]:
+              - link "Delivery Information" [ref=f7e122] [cursor=pointer]:
+                - /url: index.php?route=information/information&information_id=6
+            - listitem [ref=f7e123]:
+              - link "Privacy Policy" [ref=f7e124] [cursor=pointer]:
+                - /url: index.php?route=information/information&information_id=3
+            - listitem [ref=f7e125]:
+              - link "Terms & Conditions" [ref=f7e126] [cursor=pointer]:
+                - /url: index.php?route=information/information&information_id=5
+        - generic [ref=f7e127]:
+          - heading "Customer Service" [level=5] [ref=f7e128]
+          - list [ref=f7e129]:
+            - listitem [ref=f7e130]:
+              - link "Contact Us" [ref=f7e131] [cursor=pointer]:
+                - /url: index.php?route=information/contact
+            - listitem [ref=f7e132]:
+              - link "Returns" [ref=f7e133] [cursor=pointer]:
+                - /url: index.php?route=account/return/add
+            - listitem [ref=f7e134]:
+              - link "Site Map" [ref=f7e135] [cursor=pointer]:
+                - /url: index.php?route=information/sitemap
+        - generic [ref=f7e136]:
+          - heading "Extras" [level=5] [ref=f7e137]
+          - list [ref=f7e138]:
+            - listitem [ref=f7e139]:
+              - link "Brands" [ref=f7e140] [cursor=pointer]:
+                - /url: index.php?route=product/manufacturer
+            - listitem [ref=f7e141]:
+              - link "Gift Certificates" [ref=f7e142] [cursor=pointer]:
+                - /url: index.php?route=account/voucher
+            - listitem [ref=f7e143]:
+              - link "Affiliate" [ref=f7e144] [cursor=pointer]:
+                - /url: index.php?route=affiliate/login
+            - listitem [ref=f7e145]:
+              - link "Specials" [ref=f7e146] [cursor=pointer]:
+                - /url: index.php?route=product/special
+        - generic [ref=f7e147]:
+          - heading "My Account" [level=5] [ref=f7e148]
+          - list [ref=f7e149]:
+            - listitem [ref=f7e150]:
+              - link "My Account" [ref=f7e151] [cursor=pointer]:
+                - /url: index.php?route=account/account
+            - listitem [ref=f7e152]:
+              - link "Order History" [ref=f7e153] [cursor=pointer]:
+                - /url: index.php?route=account/order
+            - listitem [ref=f7e154]:
+              - link "Wish List" [ref=f7e155] [cursor=pointer]:
+                - /url: index.php?route=account/wishlist
+            - listitem [ref=f7e156]:
+              - link "Newsletter" [ref=f7e157] [cursor=pointer]:
+                - /url: index.php?route=account/newsletter
+      - separator [ref=f7e158]
+      - paragraph [ref=f7e159]:
+        - text: Powered By
+        - link "OpenCart" [ref=f7e160] [cursor=pointer]:
+          - /url: http://www.opencart.com/
+        - text: Your Store © 2026
+```
+
+# Test source
+
+```ts
+  1  | import { Locator, Page } from '@playwright/test';
+  2  | import { AccountPage } from './AccountPage';
+  3  | 
+  4  | export class LoginPage {
+  5  |     private readonly page: Page;
+  6  | 
+  7  |     // Locators
+  8  |     private readonly heading: Locator;
+  9  |     private readonly email: Locator;
+  10 |     private readonly password: Locator;
+  11 |     private readonly loginButton: Locator;
+  12 |     private readonly authenticationWarning: Locator;
+  13 | 
+  14 |     constructor(page: Page) {
+  15 |         this.page = page;
+  16 | 
+  17 |         // Initialize locators with CSS selectors
+  18 |         this.heading = page.getByRole('heading', { name: 'Returning Customer' });
+  19 |         this.email = page.getByRole('textbox', { name: 'E-Mail Address' });
+  20 |         this.password = page.getByRole('textbox', { name: 'Password' });
+  21 |         this.loginButton = page.getByRole('button', { name: 'Login' });
+  22 |         this.authenticationWarning = page.getByText('Warning: No match for E-Mail Address and/or Password.', { exact: true });
+  23 |     }
+  24 | 
+  25 |     /** Checks whether the returning-customer login form is displayed. */
+  26 |     async isLoginPageVisible(): Promise<boolean> {
+  27 |         return await this.heading.isVisible();
+  28 |     }
+  29 | 
+  30 |     /** Checks whether OpenCart displayed the invalid-credentials warning. */
+  31 |     async isAuthenticationWarningVisible(): Promise<boolean> {
+  32 |         return await this.authenticationWarning.isVisible();
+  33 |     }
+  34 | 
+  35 |     /** Logs in with the supplied customer credentials. */
+  36 |     async login(email: string, password: string): Promise<AccountPage> {
+  37 |         await this.email.fill(email);
+  38 |         await this.password.fill(password);
+> 39 |         await this.loginButton.click();
+     |                                ^ Error: locator.click: Test timeout of 30000ms exceeded.
+  40 |         return new AccountPage(this.page);
+  41 |     }
+  42 | }
+  43 | 
+```

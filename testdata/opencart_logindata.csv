@@ -1,0 +1,5 @@
+testName,email,password,expected
+Valid login account 1,opencart.valid.20261224.01@example.com,StoreLogin2026One!,success
+Valid login account 2,opencart.valid.20261224.02@example.com,StoreLogin2026Two!,success
+Valid login account 3,opencart.valid.20261224.03@example.com,StoreLogin2026Three!,success
+Invalid login,abcxyz@xyz.com,abcxyx,failure

@@ -1,0 +1,518 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: db\customer-registration-db.spec.ts >> OpenCart customer database verification >> E2E - Verify registered customer in Admin and MySQL @master @end-to-end @db @web
+- Location: tests\db\customer-registration-db.spec.ts:36:5
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f6e2]:
+  - banner [ref=f6e3]:
+    - generic [ref=f6e4]:
+      - link [ref=f6e6] [cursor=pointer]:
+        - /url: index.php?route=common/dashboard&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c
+        - img "OpenCart" [ref=f6e7]
+      - text: 
+      - list [ref=f6e8]:
+        - listitem [ref=f6e9]:
+          - link "John DoeJohn Doe " [ref=f6e10] [cursor=pointer]:
+            - /url: "#"
+            - img "John Doe" [ref=f6e11]
+            - text: John Doe
+            - generic [ref=f6e12]: 
+          - text:    
+        - listitem [ref=f6e13]:
+          - link " Logout" [ref=f6e14] [cursor=pointer]:
+            - /url: index.php?route=common/logout&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c
+            - generic [ref=f6e15]: 
+            - text: Logout
+  - navigation [ref=f6e16]:
+    - generic [ref=f6e17]:
+      - generic [ref=f6e18]: 
+      - text: Navigation
+    - list [ref=f6e19]:
+      - listitem [ref=f6e20]:
+        - link " Dashboard" [ref=f6e21] [cursor=pointer]:
+          - /url: index.php?route=common/dashboard&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c
+          - generic [ref=f6e22]: 
+          - text: Dashboard
+      - listitem [ref=f6e23]:
+        - link " Catalog " [ref=f6e24] [cursor=pointer]:
+          - /url: "#collapse1"
+          - generic [ref=f6e25]: 
+          - text: Catalog 
+        - text:             
+      - listitem [ref=f6e26]:
+        - link " Extensions " [ref=f6e27] [cursor=pointer]:
+          - /url: "#collapse2"
+          - generic [ref=f6e28]: 
+          - text: Extensions 
+        - text:     
+      - listitem [ref=f6e29]:
+        - link " Design " [ref=f6e30] [cursor=pointer]:
+          - /url: "#collapse3"
+          - generic [ref=f6e31]: 
+          - text: Design 
+        - text:     
+      - listitem [ref=f6e32]:
+        - link " Sales " [ref=f6e33] [cursor=pointer]:
+          - /url: "#collapse4"
+          - generic [ref=f6e34]: 
+          - text: Sales 
+        - text:       
+      - listitem [ref=f6e35]:
+        - link " Customers " [ref=f6e36] [cursor=pointer]:
+          - /url: "#collapse5"
+          - generic [ref=f6e37]: 
+          - text: Customers 
+        - list [ref=f6e38]:
+          - listitem [ref=f6e39]:
+            - link "Customers" [ref=f6e40] [cursor=pointer]:
+              - /url: index.php?route=customer/customer&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c
+          - listitem [ref=f6e41]:
+            - link "Customer Groups" [ref=f6e42] [cursor=pointer]:
+              - /url: index.php?route=customer/customer_group&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c
+          - listitem [ref=f6e43]:
+            - link "Customer Approvals" [ref=f6e44] [cursor=pointer]:
+              - /url: index.php?route=customer/customer_approval&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c
+          - listitem [ref=f6e45]:
+            - link "Custom Fields" [ref=f6e46] [cursor=pointer]:
+              - /url: index.php?route=customer/custom_field&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c
+      - listitem [ref=f6e47]:
+        - link " Marketing " [ref=f6e48] [cursor=pointer]:
+          - /url: "#collapse6"
+          - generic [ref=f6e49]: 
+          - text: Marketing 
+        - text:      
+      - listitem [ref=f6e50]:
+        - link " System " [ref=f6e51] [cursor=pointer]:
+          - /url: "#collapse7"
+          - generic [ref=f6e52]: 
+          - text: System 
+        - text:                                
+      - listitem [ref=f6e53]:
+        - link " Reports " [ref=f6e54] [cursor=pointer]:
+          - /url: "#collapse8"
+          - generic [ref=f6e55]: 
+          - text: Reports 
+        - text:   
+    - list [ref=f6e57]:
+      - listitem [ref=f6e58]:
+        - generic [ref=f6e59]:
+          - text: Orders Completed
+          - generic [ref=f6e60]: 0%
+        - generic [ref=f6e61]:
+          - progressbar:
+            - generic [ref=f6e62]: 0%
+      - listitem [ref=f6e63]:
+        - generic [ref=f6e64]:
+          - text: Orders Processing
+          - generic [ref=f6e65]: 0%
+        - generic [ref=f6e66]:
+          - progressbar:
+            - generic [ref=f6e67]: 0%
+      - listitem [ref=f6e68]:
+        - generic [ref=f6e69]:
+          - text: Other Statuses
+          - generic [ref=f6e70]: 0%
+        - generic [ref=f6e71]:
+          - progressbar:
+            - generic [ref=f6e72]: 0%
+  - generic [ref=f6e73]:
+    - generic [ref=f6e75]:
+      - generic [ref=f6e76]:
+        - text: 
+        - link "" [ref=f6e77] [cursor=pointer]:
+          - /url: index.php?route=customer/customer/add&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c
+        - button "" [ref=f6e79] [cursor=pointer]
+      - heading "Customers" [level=1] [ref=f6e81]
+      - list [ref=f6e82]:
+        - listitem [ref=f6e83]:
+          - link "Home" [ref=f6e84] [cursor=pointer]:
+            - /url: index.php?route=common/dashboard&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c
+        - listitem [ref=f6e85]:
+          - text: 
+          - link "Customers" [ref=f6e86] [cursor=pointer]:
+            - /url: index.php?route=customer/customer&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c
+    - generic [ref=f6e88]:
+      - generic [ref=f6e90]:
+        - heading " Filters" [level=3] [ref=f6e92]:
+          - generic [ref=f6e93]: 
+          - text: Filters
+        - generic [ref=f6e94]:
+          - generic [ref=f6e95]:
+            - generic [ref=f6e96]: Customer Name
+            - textbox "Customer Name" [ref=f6e97]
+          - generic [ref=f6e98]:
+            - generic [ref=f6e99]: E-Mail
+            - textbox "E-Mail" [ref=f6e100]
+          - generic [ref=f6e101]:
+            - generic [ref=f6e102]: Customer Group
+            - combobox "Customer Group" [ref=f6e103]:
+              - option [selected]
+              - option "Default"
+          - generic [ref=f6e104]:
+            - generic [ref=f6e105]: Status
+            - combobox "Status" [ref=f6e106]:
+              - option [selected]
+              - option "Enabled"
+              - option "Disabled"
+          - generic [ref=f6e107]:
+            - generic [ref=f6e108]: IP
+            - textbox "IP" [ref=f6e109]
+          - generic [ref=f6e110]:
+            - generic [ref=f6e111]: Date Added
+            - generic [ref=f6e112]:
+              - textbox "Date Added" [ref=f6e113]
+              - button "" [ref=f6e115] [cursor=pointer]
+          - button " Filter" [ref=f6e118] [cursor=pointer]:
+            - generic [ref=f6e119]: 
+            - text: Filter
+      - generic [ref=f6e121]:
+        - heading " Customer List" [level=3] [ref=f6e123]:
+          - generic [ref=f6e124]: 
+          - text: Customer List
+        - generic [ref=f6e125]:
+          - table [ref=f6e128]:
+            - rowgroup [ref=f6e129]:
+              - row [ref=f6e130]:
+                - cell [ref=f6e131]:
+                  - checkbox [ref=f6e132]
+                - cell [ref=f6e133]:
+                  - link "Customer Name " [ref=f6e134] [cursor=pointer]:
+                    - /url: index.php?route=customer/customer&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&sort=name&order=DESC
+                - cell [ref=f6e135]:
+                  - link "E-Mail" [ref=f6e136] [cursor=pointer]:
+                    - /url: index.php?route=customer/customer&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&sort=c.email&order=DESC
+                - cell [ref=f6e137]:
+                  - link "Customer Group" [ref=f6e138] [cursor=pointer]:
+                    - /url: index.php?route=customer/customer&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&sort=customer_group&order=DESC
+                - cell [ref=f6e139]:
+                  - link "Status" [ref=f6e140] [cursor=pointer]:
+                    - /url: index.php?route=customer/customer&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&sort=c.status&order=DESC
+                - cell [ref=f6e141]:
+                  - link "IP" [ref=f6e142] [cursor=pointer]:
+                    - /url: index.php?route=customer/customer&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&sort=c.ip&order=DESC
+                - cell [ref=f6e143]:
+                  - link "Date Added" [ref=f6e144] [cursor=pointer]:
+                    - /url: index.php?route=customer/customer&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&sort=c.date_added&order=DESC
+                - cell "Action" [ref=f6e145]
+            - rowgroup [ref=f6e146]:
+              - row [ref=f6e147]:
+                - cell [ref=f6e148]:
+                  - checkbox [ref=f6e149]
+                - cell "Alaina Christiansen" [ref=f6e150]
+                - cell "playwright1797953534422118@example.com" [ref=f6e151]
+                - cell "Default" [ref=f6e152]
+                - cell "Enabled" [ref=f6e153]
+                - cell "::1" [ref=f6e154]
+                - cell "22/12/2026" [ref=f6e155]
+                - cell [ref=f6e156]:
+                  - generic [ref=f6e157]:
+                    - link "" [ref=f6e158] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=5
+                    - button [ref=f6e160] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e162]:
+                - cell [ref=f6e163]:
+                  - checkbox [ref=f6e164]
+                - cell "Alessandro Lehner" [ref=f6e165]
+                - cell "playwright1798109734370621@example.com" [ref=f6e166]
+                - cell "Default" [ref=f6e167]
+                - cell "Enabled" [ref=f6e168]
+                - cell "::1" [ref=f6e169]
+                - cell "24/12/2026" [ref=f6e170]
+                - cell [ref=f6e171]:
+                  - generic [ref=f6e172]:
+                    - link "" [ref=f6e173] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=12
+                    - button [ref=f6e175] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e177]:
+                - cell [ref=f6e178]:
+                  - checkbox [ref=f6e179]
+                - cell "Ariel O'Conner" [ref=f6e180]
+                - cell "Beth_Parisian.1798111262145@hotmail.com" [ref=f6e181]
+                - cell "Default" [ref=f6e182]
+                - cell "Enabled" [ref=f6e183]
+                - cell "::1" [ref=f6e184]
+                - cell "24/12/2026" [ref=f6e185]
+                - cell [ref=f6e186]:
+                  - generic [ref=f6e187]:
+                    - link "" [ref=f6e188] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=24
+                    - button [ref=f6e190] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e192]:
+                - cell [ref=f6e193]:
+                  - checkbox [ref=f6e194]
+                - cell "Arvilla Herzog-Langosh" [ref=f6e195]
+                - cell "playwright1798110863849692@example.com" [ref=f6e196]
+                - cell "Default" [ref=f6e197]
+                - cell "Enabled" [ref=f6e198]
+                - cell "::1" [ref=f6e199]
+                - cell "24/12/2026" [ref=f6e200]
+                - cell [ref=f6e201]:
+                  - generic [ref=f6e202]:
+                    - link "" [ref=f6e203] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=18
+                    - button [ref=f6e205] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e207]:
+                - cell [ref=f6e208]:
+                  - checkbox [ref=f6e209]
+                - cell "Brennan Lindgren" [ref=f6e210]
+                - cell "playwright1797953315653830@example.com" [ref=f6e211]
+                - cell "Default" [ref=f6e212]
+                - cell "Enabled" [ref=f6e213]
+                - cell "::1" [ref=f6e214]
+                - cell "22/12/2026" [ref=f6e215]
+                - cell [ref=f6e216]:
+                  - generic [ref=f6e217]:
+                    - link "" [ref=f6e218] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=2
+                    - button [ref=f6e220] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e222]:
+                - cell [ref=f6e223]:
+                  - checkbox [ref=f6e224]
+                - cell "Brycen Funk" [ref=f6e225]
+                - cell "playwright1797958986914412@example.com" [ref=f6e226]
+                - cell "Default" [ref=f6e227]
+                - cell "Enabled" [ref=f6e228]
+                - cell "::1" [ref=f6e229]
+                - cell "22/12/2026" [ref=f6e230]
+                - cell [ref=f6e231]:
+                  - generic [ref=f6e232]:
+                    - link "" [ref=f6e233] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=6
+                    - button [ref=f6e235] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e237]:
+                - cell [ref=f6e238]:
+                  - checkbox [ref=f6e239]
+                - cell "Ed Boehm" [ref=f6e240]
+                - cell "playwright1798111147614809@example.com" [ref=f6e241]
+                - cell "Default" [ref=f6e242]
+                - cell "Enabled" [ref=f6e243]
+                - cell "::1" [ref=f6e244]
+                - cell "24/12/2026" [ref=f6e245]
+                - cell [ref=f6e246]:
+                  - generic [ref=f6e247]:
+                    - link "" [ref=f6e248] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=21
+                    - button [ref=f6e250] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e252]:
+                - cell [ref=f6e253]:
+                  - checkbox [ref=f6e254]
+                - cell "Justine Rogahn" [ref=f6e255]
+                - cell "playwright1798111254182179@example.com" [ref=f6e256]
+                - cell "Default" [ref=f6e257]
+                - cell "Enabled" [ref=f6e258]
+                - cell "::1" [ref=f6e259]
+                - cell "24/12/2026" [ref=f6e260]
+                - cell [ref=f6e261]:
+                  - generic [ref=f6e262]:
+                    - link "" [ref=f6e263] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=22
+                    - button [ref=f6e265] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e267]:
+                - cell [ref=f6e268]:
+                  - checkbox [ref=f6e269]
+                - cell "Mason Ruecker" [ref=f6e270]
+                - cell "playwright1797953364376684@example.com" [ref=f6e271]
+                - cell "Default" [ref=f6e272]
+                - cell "Enabled" [ref=f6e273]
+                - cell "::1" [ref=f6e274]
+                - cell "22/12/2026" [ref=f6e275]
+                - cell [ref=f6e276]:
+                  - generic [ref=f6e277]:
+                    - link "" [ref=f6e278] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=4
+                    - button [ref=f6e280] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e282]:
+                - cell [ref=f6e283]:
+                  - checkbox [ref=f6e284]
+                - cell "Melissa Hansen" [ref=f6e285]
+                - cell "playwright1798111135587688@example.com" [ref=f6e286]
+                - cell "Default" [ref=f6e287]
+                - cell "Enabled" [ref=f6e288]
+                - cell "::1" [ref=f6e289]
+                - cell "24/12/2026" [ref=f6e290]
+                - cell [ref=f6e291]:
+                  - generic [ref=f6e292]:
+                    - link "" [ref=f6e293] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=20
+                    - button [ref=f6e295] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e297]:
+                - cell [ref=f6e298]:
+                  - checkbox [ref=f6e299]
+                - cell "Noel Nader" [ref=f6e300]
+                - cell "playwright1798111260067443@example.com" [ref=f6e301]
+                - cell "Default" [ref=f6e302]
+                - cell "Enabled" [ref=f6e303]
+                - cell "::1" [ref=f6e304]
+                - cell "24/12/2026" [ref=f6e305]
+                - cell [ref=f6e306]:
+                  - generic [ref=f6e307]:
+                    - link "" [ref=f6e308] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=23
+                    - button [ref=f6e310] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e312]:
+                - cell [ref=f6e313]:
+                  - checkbox [ref=f6e314]
+                - cell "Playwright LoginOne" [ref=f6e315]
+                - cell "opencart.valid.20261224.01@example.com" [ref=f6e316]
+                - cell "Default" [ref=f6e317]
+                - cell "Enabled" [ref=f6e318]
+                - cell "::1" [ref=f6e319]
+                - cell "24/12/2026" [ref=f6e320]
+                - cell [ref=f6e321]:
+                  - generic [ref=f6e322]:
+                    - link "" [ref=f6e323] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=15
+                    - button [ref=f6e325] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e327]:
+                - cell [ref=f6e328]:
+                  - checkbox [ref=f6e329]
+                - cell "Playwright LoginThree" [ref=f6e330]
+                - cell "opencart.valid.20261224.03@example.com" [ref=f6e331]
+                - cell "Default" [ref=f6e332]
+                - cell "Enabled" [ref=f6e333]
+                - cell "::1" [ref=f6e334]
+                - cell "24/12/2026" [ref=f6e335]
+                - cell [ref=f6e336]:
+                  - generic [ref=f6e337]:
+                    - link "" [ref=f6e338] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=17
+                    - button [ref=f6e340] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e342]:
+                - cell [ref=f6e343]:
+                  - checkbox [ref=f6e344]
+                - cell "Playwright LoginTwo" [ref=f6e345]
+                - cell "opencart.valid.20261224.02@example.com" [ref=f6e346]
+                - cell "Default" [ref=f6e347]
+                - cell "Enabled" [ref=f6e348]
+                - cell "::1" [ref=f6e349]
+                - cell "24/12/2026" [ref=f6e350]
+                - cell [ref=f6e351]:
+                  - generic [ref=f6e352]:
+                    - link "" [ref=f6e353] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=16
+                    - button [ref=f6e355] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e357]:
+                - cell [ref=f6e358]:
+                  - checkbox [ref=f6e359]
+                - cell "Ron Renner" [ref=f6e360]
+                - cell "playwright1798110020055823@example.com" [ref=f6e361]
+                - cell "Default" [ref=f6e362]
+                - cell "Enabled" [ref=f6e363]
+                - cell "::1" [ref=f6e364]
+                - cell "24/12/2026" [ref=f6e365]
+                - cell [ref=f6e366]:
+                  - generic [ref=f6e367]:
+                    - link "" [ref=f6e368] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=14
+                    - button [ref=f6e370] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e372]:
+                - cell [ref=f6e373]:
+                  - checkbox [ref=f6e374]
+                - cell "Sydnee Bruen" [ref=f6e375]
+                - cell "playwright1798109607032663@example.com" [ref=f6e376]
+                - cell "Default" [ref=f6e377]
+                - cell "Enabled" [ref=f6e378]
+                - cell "::1" [ref=f6e379]
+                - cell "24/12/2026" [ref=f6e380]
+                - cell [ref=f6e381]:
+                  - generic [ref=f6e382]:
+                    - link "" [ref=f6e383] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=11
+                    - button [ref=f6e385] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e387]:
+                - cell [ref=f6e388]:
+                  - checkbox [ref=f6e389]
+                - cell "Test Customer" [ref=f6e390]
+                - cell "e2e20261222@test.com" [ref=f6e391]
+                - cell "Default" [ref=f6e392]
+                - cell "Enabled" [ref=f6e393]
+                - cell "::1" [ref=f6e394]
+                - cell "22/12/2026" [ref=f6e395]
+                - cell [ref=f6e396]:
+                  - generic [ref=f6e397]:
+                    - link "" [ref=f6e398] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=1
+                    - button [ref=f6e400] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e402]:
+                - cell [ref=f6e403]:
+                  - checkbox [ref=f6e404]
+                - cell "Theo Koss" [ref=f6e405]
+                - cell "playwright1797953335357994@example.com" [ref=f6e406]
+                - cell "Default" [ref=f6e407]
+                - cell "Enabled" [ref=f6e408]
+                - cell "::1" [ref=f6e409]
+                - cell "22/12/2026" [ref=f6e410]
+                - cell [ref=f6e411]:
+                  - generic [ref=f6e412]:
+                    - link "" [ref=f6e413] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=3
+                    - button [ref=f6e415] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e417]:
+                - cell [ref=f6e418]:
+                  - checkbox [ref=f6e419]
+                - cell "Vern Donnelly" [ref=f6e420]
+                - cell "playwright1798110874981869@example.com" [ref=f6e421]
+                - cell "Default" [ref=f6e422]
+                - cell "Enabled" [ref=f6e423]
+                - cell "::1" [ref=f6e424]
+                - cell "24/12/2026" [ref=f6e425]
+                - cell [ref=f6e426]:
+                  - generic [ref=f6e427]:
+                    - link "" [ref=f6e428] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=19
+                    - button [ref=f6e430] [cursor=pointer]
+                    - text:  
+              - row [ref=f6e432]:
+                - cell [ref=f6e433]:
+                  - checkbox [ref=f6e434]
+                - cell "Yvonne Sanford" [ref=f6e435]
+                - cell "playwright1798110012545828@example.com" [ref=f6e436]
+                - cell "Default" [ref=f6e437]
+                - cell "Enabled" [ref=f6e438]
+                - cell "::1" [ref=f6e439]
+                - cell "24/12/2026" [ref=f6e440]
+                - cell [ref=f6e441]:
+                  - generic [ref=f6e442]:
+                    - link "" [ref=f6e443] [cursor=pointer]:
+                      - /url: index.php?route=customer/customer/edit&user_token=5BmuMN57giJ9qhEDdBJQTBXr0gDuDm9c&customer_id=13
+                    - button [ref=f6e445] [cursor=pointer]
+                    - text:  
+          - generic [ref=f6e447]: Showing 1 to 20 of 20 (1 Pages)
+  - contentinfo [ref=f6e450]:
+    - link "OpenCart" [ref=f6e451] [cursor=pointer]:
+      - /url: http://www.opencart.com/
+    - text: © 2009-2026 All Rights Reserved.Version 3.0.3.8
+```

@@ -1,0 +1,44 @@
+[
+  {
+    "testName": "Valid login account 1",
+    "email": "opencart.valid.20261224.01@example.com",
+    "password": "StoreLogin2026One!",
+    "expected": "success"
+  },
+  {
+    "testName": "Valid login account 2",
+    "email": "opencart.valid.20261224.02@example.com",
+    "password": "StoreLogin2026Two!",
+    "expected": "success"
+  },
+  {
+    "testName": "Valid login account 3",
+    "email": "opencart.valid.20261224.03@example.com",
+    "password": "StoreLogin2026Three!",
+    "expected": "success"
+  },
+  {
+    "testName": "Invalid login",
+    "email": "abcxyz@xyz.com",
+    "password": "abcxyx",
+    "expected": "failure"
+  },
+  {
+    "testName": "Invalid login",
+    "email": " ",
+    "password": "abcxyx",
+    "expected": "failure"
+  },
+  {
+    "testName": "Invalid login",
+    "email": "abcxyz@xyz.com",
+    "password": " ",
+    "expected": "failure"
+  },
+  {
+    "testName": "Invalid login",
+    "email": " ",
+    "password": " ",
+    "expected": "failure"
+  }
+]
