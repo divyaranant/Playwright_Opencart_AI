@@ -29,7 +29,12 @@ export class LoginPage {
 
     /** Checks whether OpenCart displayed the invalid-credentials warning. */
     async isAuthenticationWarningVisible(): Promise<boolean> {
-        return await this.authenticationWarning.isVisible();
+        try {
+            await this.authenticationWarning.waitFor({ state: 'visible', timeout: 10_000 });
+            return true;
+        } catch {
+            return false;
+        }
     }
 
     /** Logs in with the supplied customer credentials. */

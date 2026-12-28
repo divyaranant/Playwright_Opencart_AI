@@ -15,7 +15,12 @@ export class AccountPage {
 
     /** Checks whether the account dashboard is displayed. */
     async isAccountPageVisible(): Promise<boolean> {
-        return await this.heading.isVisible();
+        try {
+            await this.heading.waitFor({ state: 'visible', timeout: 10_000 });
+            return true;
+        } catch {
+            return false;
+        }
     }
 
     /** Continues from the registration success page to the account dashboard. */
@@ -30,11 +35,17 @@ export class AccountPage {
 
     /** Checks whether logout confirmation is displayed. */
     async isLogoutConfirmationVisible(): Promise<boolean> {
-        return await this.page.getByRole('heading', { name: 'Account Logout' }).isVisible();
+        try {
+            await this.page.getByRole('heading', { name: 'Account Logout' }).waitFor({ state: 'visible', timeout: 10_000 });
+            return true;
+        } catch {
+            return false;
+        }
     }
 
     /** Continues from the logout page to the homepage. */
     async continueAfterLogout(): Promise<void> {
         await this.page.getByRole('link', { name: 'Continue', exact: true }).click();
+        await this.page.waitForLoadState('domcontentloaded');
     }
 }

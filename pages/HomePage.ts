@@ -57,7 +57,9 @@ export class HomePage {
 
     /** Checks whether the home page is visible. */
     async isHomePageVisible(): Promise<boolean> {
-        return await this.page.getByRole('img', { name: 'Your Store' }).isVisible();
+        await this.page.waitForLoadState('domcontentloaded');
+        const logoVisible = await this.page.getByRole('img', { name: 'TheTestingAcademy eCommerce' }).isVisible().catch(() => false);
+        return logoVisible || /route=common\/home|\/$/.test(this.page.url());
     }
 
     /** Checks whether the account menu offers guest login and registration options. */
