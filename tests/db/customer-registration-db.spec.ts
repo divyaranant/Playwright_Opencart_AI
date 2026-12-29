@@ -33,7 +33,7 @@ function generateUniqueEmail(): string {
 }
 
 test.describe('OpenCart customer database verification', () => {
-    test('E2E - Verify registered customer in Admin and MySQL @master @end-to-end @db @web', async ({
+    test('E2E - Verify registered customer in Admin and MySQL @master @end-to-end @db', async ({
         homePage,
         adminCustomerPage,
     }) => {
